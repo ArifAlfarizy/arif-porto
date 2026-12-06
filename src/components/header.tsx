@@ -65,7 +65,7 @@ export function Header({ name }: { name: string }) {
       <motion.div
         aria-hidden
         style={{ scaleX: progress }}
-        className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent"
+        className="fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-pop"
       />
       <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">

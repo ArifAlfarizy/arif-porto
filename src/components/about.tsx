@@ -48,9 +48,9 @@ export function About() {
       >
         <span
           aria-hidden
-          className="absolute -inset-3 rounded-full border-2 border-dashed border-brand/40 transition-transform duration-[2s] ease-out group-hover:rotate-90"
+          className="absolute -inset-3 rounded-full border-2 border-dashed border-pop transition-transform duration-[2s] ease-out group-hover:rotate-90"
         />
-        <div className="relative size-full overflow-hidden rounded-full border-4 border-brand bg-white">
+        <div className="relative size-full overflow-hidden rounded-full border-4 border-accent bg-white">
           <Image
             src={photo}
             alt={`Portrait of ${profile.name}`}

@@ -20,7 +20,7 @@ export function CopyEmail({ email }: { email: string }) {
     >
       {email}
       {copied ? (
-        <Check className="size-4 text-emerald-500" />
+        <Check className="size-4 text-accent" />
       ) : (
         <Copy className="size-4 text-muted" />
       )}

@@ -68,7 +68,7 @@ export function ArchitectureDiagram() {
 
       {!reduceMotion &&
         packetPaths.map((d, i) => (
-          <circle key={d} r="3.5" className="fill-accent">
+          <circle key={d} r="3.5" className="fill-pop">
             <animateMotion dur="3s" begin={`-${i}s`} repeatCount="indefinite" path={d} />
           </circle>
         ))}

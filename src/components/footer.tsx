@@ -8,10 +8,10 @@ const links = [
   { label: "GitHub", href: profile.github, icon: SiGithub },
 ];
 
-/** Dark green footer, as on the original simple-porto site. */
+/** Midnight footer with social links. */
 export function Footer() {
   return (
-    <footer className="mt-12 bg-forest text-white">
+    <footer className="mt-12 border-t border-white/5 bg-ink text-white">
       <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 px-6 py-12">
         <ul className="flex items-center gap-8 text-sm">
           {links.map(({ label, href, icon: Icon }) => (

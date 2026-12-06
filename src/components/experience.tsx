@@ -17,9 +17,9 @@ export function Experience() {
               className="absolute top-7 -left-[calc(2rem+5px)] flex size-2.5 sm:-left-[calc(2.5rem+5px)]"
             >
               {job.current && (
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-50" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-pop opacity-60" />
               )}
-              <span className="relative inline-flex size-2.5 rounded-full bg-accent ring-4 ring-background" />
+              <span className="relative inline-flex size-2.5 rounded-full bg-pop ring-4 ring-background" />
             </span>
 
             <Reveal>

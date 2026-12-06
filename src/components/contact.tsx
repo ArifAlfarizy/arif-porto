@@ -16,7 +16,7 @@ export function Contact() {
           />
           <div
             aria-hidden
-            className="absolute -bottom-24 left-1/2 h-64 w-[32rem] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"
+            className="absolute -bottom-24 left-1/2 h-64 w-[32rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"
           />
 
           <div className="relative">
@@ -39,7 +39,7 @@ export function Contact() {
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href={`mailto:${profile.email}`}
-                className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-bold tracking-wide text-background uppercase transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 rounded-full bg-pop px-6 py-3 font-display text-xs font-bold tracking-wide text-ink uppercase transition-transform hover:-translate-y-0.5"
               >
                 Contact me
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

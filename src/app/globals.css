@@ -3,31 +3,30 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #10201b;
-  --muted: #5b6b66;
-  --border: #e1ebe7;
+  --background: #f8f9fc;
+  --foreground: #0b0e17;
+  --muted: #5a6275;
+  --border: #e2e6f0;
   --card: #ffffff;
-  --subtle: #f1f7f4;
-  /* Greens from the original simple-porto theme, darkened slightly where
-     small white text sits on them so it keeps AA contrast. */
-  --accent: #3b7f6c;
-  --brand: #4a9782;
-  --band: #3b7f6c;
-  --forest: #004030;
+  --subtle: #eef1f8;
+  /* Electric blue: links, headings, icons. Darker in light mode for AA contrast. */
+  --accent: #2a5bff;
+  /* Cantaloupe orange: fills and highlights only — too light for text on white. */
+  --pop: #ffa36c;
+  /* Midnight black: hero band, footer, text on cantaloupe. */
+  --ink: #0b0e17;
+  /* Electric blue as used on midnight surfaces (same in both modes). */
+  --electric: #5c8dff;
 }
 
 .dark {
-  --background: #07130f;
-  --foreground: #e6efec;
-  --muted: #93a8a1;
-  --border: #1b332b;
-  --card: #0b1b16;
-  --subtle: #10241e;
-  --accent: #5fcfb0;
-  --brand: #5fcfb0;
-  --band: #004030;
-  --forest: #03261d;
+  --background: #07090f;
+  --foreground: #e8ebf2;
+  --muted: #98a0b3;
+  --border: #1e2433;
+  --card: #0e121c;
+  --subtle: #131826;
+  --accent: #5c8dff;
 }
 
 @theme inline {
@@ -38,9 +37,9 @@
   --color-card: var(--card);
   --color-subtle: var(--subtle);
   --color-accent: var(--accent);
-  --color-brand: var(--brand);
-  --color-band: var(--band);
-  --color-forest: var(--forest);
+  --color-pop: var(--pop);
+  --color-ink: var(--ink);
+  --color-electric: var(--electric);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-martian-mono);
@@ -75,8 +74,8 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--background);
+  background: var(--pop);
+  color: var(--ink);
 }
 
 @utility dot-grid {
