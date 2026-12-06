@@ -228,37 +228,43 @@ section[id] {
 }
 
 /*
- * The hero's animated ground: rose red, cantaloupe and a little mint between midnight
- * that flows from left to right. The strip is two periods wide and moves by
- * one period, so the loop is seamless. Transform-only, so it stays cheap.
+ * The animated ground: one merged glow of rose red, cantaloupe and mint in
+ * the middle of a section. It swirls and breathes in place (no travel), and
+ * a radial mask fades it out long before the section's edges.
  */
-@keyframes flow-right {
-  from {
-    transform: translateX(0);
-  }
+@keyframes swirl {
   to {
-    transform: translateX(50%);
+    transform: rotate(360deg);
   }
 }
 
-@utility gradient-flow {
-  background-image: linear-gradient(
-    90deg,
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@utility glow-breathe {
+  transform: translate(-50%, -50%);
+  animation: breathe 9s ease-in-out infinite;
+}
+
+@utility glow-swirl {
+  background: conic-gradient(
+    from 0deg,
     var(--accent) 0%,
-    var(--pop) 8%,
-    var(--accent) 16%,
-    var(--bg) 25%,
-    var(--mint) 32%,
-    var(--bg) 39%,
-    var(--accent) 50%,
-    var(--pop) 58%,
-    var(--accent) 66%,
-    var(--bg) 75%,
-    var(--mint) 82%,
-    var(--bg) 89%,
-    var(--accent) 100%
+    var(--pop) 28%,
+    var(--mint) 52%,
+    rgb(79 209 165 / 0) 68%,
+    rgb(255 77 109 / 0) 76%,
+    var(--accent) 92%
   );
-  animation: flow-right 18s linear infinite;
+  mask-image: radial-gradient(closest-side, black 25%, transparent 100%);
+  animation: swirl 24s linear infinite;
 }
 
 /* Fine film grain over the gradient, so it never bands. */
