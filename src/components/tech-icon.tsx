@@ -26,8 +26,8 @@ import {
 
 type Tech = { icon: IconType; color?: string };
 
-// `color` is the brand color shown on hover. Brands whose mark is black/white
-// have no color and simply follow the current text color.
+// Each logo keeps its own brand colour. Marks that are black in the brand kit
+// have no colour here and follow the text colour (light on this dark page).
 const techs: Record<string, Tech> = {
   Go: { icon: SiGo, color: "#00ADD8" },
   TypeScript: { icon: SiTypescript, color: "#3178C6" },
@@ -57,7 +57,7 @@ export function getTech(name: string): Tech | undefined {
   return techs[name];
 }
 
-/** Brand icon, or a monogram fallback for tools without one (e.g. GORM, Fiber). */
+/** The tool's real logo in its brand colour, or nothing when it has no official mark. */
 export function TechIcon({
   name,
   className = "size-5",
@@ -66,16 +66,7 @@ export function TechIcon({
   className?: string;
 }) {
   const tech = getTech(name);
-  if (tech) {
-    const Icon = tech.icon;
-    return <Icon aria-hidden className={className} />;
-  }
-  return (
-    <span
-      aria-hidden
-      className={`${className} inline-flex items-center justify-center rounded-sm border border-current font-mono text-[0.55rem] leading-none font-semibold`}
-    >
-      {name.slice(0, 2).toUpperCase()}
-    </span>
-  );
+  if (!tech) return null;
+  const Icon = tech.icon;
+  return <Icon aria-hidden className={className} style={tech.color ? { color: tech.color } : undefined} />;
 }

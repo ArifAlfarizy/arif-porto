@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Host_Grotesk, JetBrains_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const host = Host_Grotesk({
+  variable: "--font-host",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
 });
 
+const title = "M. Arif Alfarizy: backend-first full-stack developer";
 const description =
-  "Backend-focused full-stack developer working with Go, Node.js, TypeScript and PostgreSQL.";
+  "Informatics student at UPN Veteran Jakarta and full-stack intern at qbit, building REST APIs with Go, Node.js, TypeScript and PostgreSQL.";
 
 // Used to build absolute URLs for the Open Graph image. Set NEXT_PUBLIC_SITE_URL
 // for a custom domain; on Vercel the production URL is picked up automatically.
@@ -26,22 +27,23 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "M. Arif Alfarizy — Full-Stack Developer",
+  title,
   description,
-  openGraph: {
-    title: "M. Arif Alfarizy — Full-Stack Developer",
-    description,
-    type: "website",
-  },
+  openGraph: { title, description, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#07090f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${host.variable} ${jetbrains.variable} antialiased`}
     >
-      <body className="min-h-dvh overflow-x-clip font-sans">
+      <body className="overflow-x-clip font-sans">
         <Providers>{children}</Providers>
       </body>
     </html>

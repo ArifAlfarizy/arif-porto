@@ -1,105 +1,92 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { profile } from "@/data/profile";
+import { Mark } from "./mark";
+import { navItems } from "./nav-items";
 
-const nav = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "stack", label: "Stack" },
-  { id: "contact", label: "Contact" },
-];
+export function Header() {
+  const [open, setOpen] = useState(false);
 
-const sectionIds = [...nav.map((item) => item.id), "education", "hobbies"];
-
-function useActiveSection(ids: string[]) {
-  const [active, setActive] = useState<string | null>(null);
-
+  // Lock the page behind the open menu sheet; Escape closes it.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      // A thin band around the middle of the viewport decides the active section.
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, [ids]);
-
-  return active;
-}
-
-export function Header({ name }: { name: string }) {
-  const active = useActiveSection(sectionIds);
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
-  const [scrolled, setScrolled] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <>
-      <motion.div
-        aria-hidden
-        style={{ scaleX: progress }}
-        className="bg-gradient-brand fixed inset-x-0 top-0 z-50 h-0.5 origin-left"
-      />
-      <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4">
-        <div
-          className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border px-2 py-2 transition-all duration-300 ${
-            scrolled
-              ? "border-white/10 bg-ink/70 shadow-lg shadow-black/30 backdrop-blur-xl"
-              : "border-transparent"
-          }`}
+    <header className="fixed inset-x-0 top-0 z-10 border-b border-line bg-bg">
+      <div className="wrap relative flex h-[var(--nav)] items-center justify-between gap-6">
+        <a
+          href="#top"
+          className="absolute top-2 left-0 z-20 -translate-y-20 rounded-[var(--r-sm)] bg-accent px-4 py-2 text-sm font-medium text-bg focus:translate-y-0"
         >
-          <a href="#" className="hidden items-center gap-2.5 pl-1 text-sm font-semibold sm:inline-flex">
-            <span className="bg-gradient-brand inline-flex size-8 items-center justify-center rounded-full font-mono text-[0.65rem] font-bold text-ink">
-              AA
-            </span>
-            {name}
-          </a>
+          Skip to content
+        </a>
 
-          <nav aria-label="Main" className="mx-auto sm:mx-0">
-            <ul className="flex items-center">
-              {nav.map((item) => (
-                <li key={item.id} className={item.id === "about" ? "hidden sm:block" : undefined}>
-                  <a
-                    href={`#${item.id}`}
-                    className={`relative isolate block rounded-full px-3 py-1.5 text-sm transition-colors ${
-                      active === item.id ? "text-foreground" : "text-muted hover:text-foreground"
-                    }`}
-                  >
-                    {active === item.id && (
-                      <motion.span
-                        layoutId="nav-pill"
-                        className="absolute inset-0 -z-10 rounded-full bg-white/10"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      />
-                    )}
+        <a href="#top" className="flex items-center gap-3 text-[17px] font-medium tracking-tight">
+          <Mark />
+          {profile.name}
+        </a>
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-8">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="link text-[15px] font-medium text-muted hover:text-fg">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <a href={`mailto:${profile.email}`} className="btn btn-primary hidden sm:inline-flex">
+            Email me
+          </a>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="menu-sheet"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+            className="btn btn-secondary w-11 px-0 lg:hidden"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div
+          id="menu-sheet"
+          className="fixed inset-x-0 top-[var(--nav)] bottom-0 bg-bg lg:hidden"
+          onClick={() => setOpen(false)}
+        >
+          <nav aria-label="Menu" className="wrap pt-4">
+            <ul>
+              {navItems.map((item) => (
+                <li key={item.id} className="border-b border-line">
+                  <a href={`#${item.id}`} className="flex h-14 items-center text-xl font-medium">
                     {item.label}
                   </a>
                 </li>
               ))}
             </ul>
+            <a href={`mailto:${profile.email}`} className="btn btn-primary mt-8 w-full">
+              Email me
+            </a>
           </nav>
-
-          <a
-            href="#contact"
-            className="bg-gradient-brand group hidden items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5 md:inline-flex"
-          >
-            Let&apos;s talk
-            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
         </div>
-      </header>
-    </>
+      )}
+    </header>
   );
 }

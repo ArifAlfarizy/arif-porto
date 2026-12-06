@@ -1,7 +1,4 @@
-"use client";
-
 import { Lock } from "lucide-react";
-import { motion } from "motion/react";
 
 const methodColor: Record<string, string> = {
   GET: "text-emerald-400 bg-emerald-400/10",
@@ -24,40 +21,30 @@ const routes: { method: string; path: string; auth?: boolean }[] = [
 
 export function RouteList() {
   return (
-    <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-950 font-mono text-xs text-stone-300 shadow-2xl shadow-black/50">
-      <div className="flex items-center gap-3 border-b border-stone-800 px-4 py-2.5">
+    <div className="overflow-hidden rounded-[var(--r-lg)] border border-line bg-surface font-mono text-[13px] text-fg/85">
+      <div className="flex items-center gap-3 border-b border-line px-4 py-2.5">
         <div className="flex gap-1.5" aria-hidden>
-          <span className="size-2.5 rounded-full bg-stone-700" />
-          <span className="size-2.5 rounded-full bg-stone-700" />
-          <span className="size-2.5 rounded-full bg-stone-700" />
+          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-white/15" />
         </div>
-        <span className="text-stone-500">server/src/routes</span>
+        <span className="text-muted">server/src/routes</span>
       </div>
-      <motion.ul
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-60px" }}
-        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
-        className="divide-y divide-stone-900 py-1"
-      >
+      <ul className="divide-y divide-line py-1">
         {routes.map((r) => (
-          <motion.li
-            key={`${r.method} ${r.path}`}
-            variants={{ hidden: { opacity: 0, x: -8 }, show: { opacity: 1, x: 0 } }}
-            className="flex items-center gap-3 px-4 py-2"
-          >
-            <span className={`w-14 rounded px-1.5 py-0.5 text-center text-[0.65rem] font-semibold ${methodColor[r.method]}`}>
+          <li key={`${r.method} ${r.path}`} className="flex items-center gap-3 px-4 py-2.5">
+            <span className={`w-16 rounded px-1.5 py-0.5 text-center font-semibold ${methodColor[r.method]}`}>
               {r.method}
             </span>
-            <span className="text-stone-200">{r.path}</span>
+            <span>{r.path}</span>
             {r.auth && (
-              <span className="ml-auto inline-flex items-center gap-1 text-[0.65rem] text-stone-500">
-                <Lock className="size-3" /> jwt cookie
+              <span className="ml-auto inline-flex items-center gap-1.5 text-muted">
+                <Lock className="size-3.5" /> jwt cookie
               </span>
             )}
-          </motion.li>
+          </li>
         ))}
-      </motion.ul>
+      </ul>
     </div>
   );
 }
