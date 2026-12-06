@@ -7,6 +7,7 @@ import portrait from "@/assets/theme/profile.jpg";
 import { FaLinkedinIn } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
 import { profile } from "@/data/profile";
+import { GradientFlow } from "./gradient-flow";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -21,13 +22,9 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative flex min-h-svh flex-col pt-[calc(var(--nav)+40px)] pb-6 lg:h-svh lg:pt-[calc(var(--nav)+48px)] lg:pb-16"
+      className="relative isolate flex min-h-svh flex-col pt-[calc(var(--nav)+40px)] pb-6 lg:h-svh lg:pt-[calc(var(--nav)+48px)] lg:pb-16"
     >
-      {/* Lit ground: one soft rose light behind the portrait. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_78%_35%,rgb(255_77_109/0.12),transparent_70%)]"
-      />
+      <GradientFlow />
 
       <div className="wrap flex flex-1 flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6">
         <div className="lg:col-span-6 lg:flex lg:flex-col lg:self-stretch">
@@ -94,13 +91,7 @@ export function Hero() {
           {...enter(0.15)}
           className="relative min-h-[260px] flex-1 lg:col-span-6 lg:col-start-7 lg:aspect-square lg:min-h-0 lg:flex-none"
         >
-          {/* Animated gradient: a soft glow behind the frame and a 2px ring around it. */}
-          <div
-            aria-hidden
-            className="gradient-spin absolute -inset-3 rounded-[28px] opacity-45 blur-2xl"
-          />
-          <div className="gradient-spin absolute inset-0 rounded-[var(--r-lg)] p-[2px]">
-            <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--r-lg)-2px)] bg-surface">
+          <div className="absolute inset-0 overflow-hidden rounded-[var(--r-lg)] border border-white/15 bg-surface shadow-2xl shadow-black/50">
               <Image
                 src={portrait}
                 alt={`Portrait of ${profile.name}`}
@@ -110,14 +101,13 @@ export function Hero() {
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover object-[50%_20%]"
               />
-              <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-[var(--r-md)] border border-line bg-bg px-4 py-3">
+              <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-[var(--r-md)] border border-white/10 bg-bg/85 px-4 py-3 backdrop-blur-md">
                 <span className="relative flex size-2">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-pop opacity-60 [animation-iteration-count:3]" />
                   <span className="relative inline-flex size-2 rounded-full bg-pop" />
                 </span>
                 <span className="text-sm font-medium">{profile.now}</span>
               </div>
-            </div>
           </div>
         </motion.div>
       </div>

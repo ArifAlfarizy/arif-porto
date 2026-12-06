@@ -10,7 +10,7 @@ export function Experience() {
 
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
-            <p className="measure text-lg leading-relaxed text-fg/85">{profile.about}</p>
+            <p className="measure text-xl leading-snug text-fg/90 lg:text-[26px] lg:leading-[1.4] lg:tracking-tight">{profile.about}</p>
           </div>
 
           {experience.map((job) => (

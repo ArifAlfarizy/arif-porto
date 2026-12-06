@@ -22,7 +22,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-10 border-b border-line bg-bg">
+    <header className="fixed inset-x-0 top-0 z-10 border-b border-line bg-bg/75 backdrop-blur-xl">
       <div className="wrap relative flex h-[var(--nav)] items-center justify-between gap-6">
         <a
           href="#top"
