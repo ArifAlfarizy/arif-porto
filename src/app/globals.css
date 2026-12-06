@@ -132,6 +132,17 @@ section[id] {
   color: var(--muted);
 }
 
+/* The logo's terminal cursor. */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@utility cursor-blink {
+  animation: blink 1.1s step-end infinite;
+}
+
 /* The brand bar: a short rose, cantaloupe and mint stroke above headings. */
 @utility bar-brand {
   background-image: linear-gradient(90deg, var(--accent), var(--pop) 55%, var(--mint));

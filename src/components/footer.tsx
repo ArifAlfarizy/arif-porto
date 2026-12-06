@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
 import { CopyEmail } from "./copy-email";
 import { GradientFlow } from "./gradient-flow";
-import { Mark } from "./mark";
+import { Logo } from "./mark";
 import { navItems } from "./nav-items";
 
 /** The close and the footer are one screen: the ask on top, the directory below. */
@@ -32,10 +32,8 @@ export function Footer() {
         <div>
           <div className="grid grid-cols-2 gap-8 border-t border-line pt-10 lg:grid-cols-12 lg:gap-6">
             <div className="col-span-2 lg:col-span-6">
-              <p className="flex items-center gap-3 text-[20px] font-medium tracking-tight">
-                <Mark />
-                {profile.name}
-              </p>
+              <Logo size="lg" />
+              <p className="mt-3 text-muted">{profile.name}</p>
             </div>
             <div className="lg:col-span-3 lg:col-start-7">
               <h3 className="text-[13px] font-medium text-pop">On this page</h3>

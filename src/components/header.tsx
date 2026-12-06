@@ -3,7 +3,7 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
-import { Mark } from "./mark";
+import { Logo } from "./mark";
 import { navItems } from "./nav-items";
 
 export function Header() {
@@ -31,9 +31,8 @@ export function Header() {
           Skip to content
         </a>
 
-        <a href="#top" className="flex items-center gap-3 text-[17px] font-medium tracking-tight">
-          <Mark />
-          {profile.name}
+        <a href="#top" aria-label={`${profile.name}, back to top`} className="flex items-center">
+          <Logo />
         </a>
 
         <nav aria-label="Main" className="hidden lg:block">
