@@ -49,26 +49,11 @@ function ProjectVisual({ project }: { project: Project }) {
 
 function ProjectRow({ project }: { project: Project }) {
   const tone = tones[project.tone];
-  const live = project.visual.kind === "image";
 
   return (
     <article className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
       <div className="lg:col-span-5">
-        <div className="flex flex-wrap items-center gap-3">
-          <p className={`flex items-center gap-2 text-[13px] font-medium ${tone.text}`}>
-            <span aria-hidden className={`size-1.5 rounded-full ${tone.bg}`} />
-            {project.tagline}
-          </p>
-          {live && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-mint/30 bg-mint/10 px-2.5 py-0.5 text-[13px] font-medium text-mint">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-60 [animation-iteration-count:3]" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-mint" />
-              </span>
-              Live
-            </span>
-          )}
-        </div>
+        <p className={`text-[13px] font-medium ${tone.text}`}>{project.tagline}</p>
         <h3 className="mt-2 text-[24px] leading-tight font-medium tracking-tight lg:text-[28px]">
           {project.name}
         </h3>
