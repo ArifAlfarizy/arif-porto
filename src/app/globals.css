@@ -263,7 +263,7 @@ section[id] {
     rgb(255 77 109 / 0) 76%,
     var(--accent) 92%
   );
-  mask-image: radial-gradient(closest-side, black 25%, transparent 100%);
+  mask-image: radial-gradient(closest-side, black 0%, rgb(0 0 0 / 0.6) 45%, transparent 100%);
   animation: swirl 24s linear infinite;
 }
 

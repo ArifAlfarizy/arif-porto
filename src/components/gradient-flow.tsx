@@ -1,3 +1,5 @@
+const edgeFade = "linear-gradient(to bottom, transparent 0%, black 22%, black 70%, transparent 100%)";
+
 /**
  * Animated gradient glow used as a section ground (hero, contact): one
  * merged blend of rose red, cantaloupe and mint that swirls and breathes in
@@ -12,9 +14,15 @@ export function GradientFlow({
   className?: string;
 }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    // The vertical mask brings the glow to zero at the section's top and
+    // bottom, so it never ends on a hard line against a plain section.
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      style={{ maskImage: edgeFade, WebkitMaskImage: edgeFade }}
+    >
       <div
-        className={`glow-breathe absolute size-[min(1000px,130vw)] ${className}`}
+        className={`glow-breathe absolute size-[min(900px,120vw)] ${className}`}
         style={{ opacity: strength }}
       >
         <div className="glow-swirl absolute inset-0 rounded-full blur-[80px]" />
