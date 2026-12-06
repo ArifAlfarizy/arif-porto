@@ -70,10 +70,10 @@ export function Header({ name }: { name: string }) {
       <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
           <a
-            href="#about"
-            className="hidden items-center gap-2 text-sm font-medium sm:inline-flex"
+            href="#"
+            className="hidden items-center gap-2 rounded-full border border-border bg-card/80 py-1 pr-4 pl-1 font-display text-xs font-bold shadow-sm backdrop-blur sm:inline-flex"
           >
-            <span className="inline-flex size-8 items-center justify-center rounded-lg bg-foreground font-mono text-xs text-background">
+            <span className="inline-flex size-7 items-center justify-center rounded-full bg-accent font-display text-[0.6rem] text-background">
               AA
             </span>
             {name}
@@ -89,13 +89,13 @@ export function Header({ name }: { name: string }) {
                   <a
                     href={`#${item.id}`}
                     className={`relative isolate block rounded-full px-3 py-1.5 text-sm transition-colors ${
-                      active === item.id ? "text-foreground" : "text-muted hover:text-foreground"
+                      active === item.id ? "text-accent" : "text-muted hover:text-foreground"
                     }`}
                   >
                     {active === item.id && (
                       <motion.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 -z-10 rounded-full bg-subtle"
+                        className="absolute inset-0 -z-10 rounded-full bg-accent/12"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}

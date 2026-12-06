@@ -70,7 +70,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <span className="text-accent">{String(index + 1).padStart(2, "0")}</span>
             {project.tagline}
           </p>
-          <h3 className="mt-3 text-2xl font-semibold tracking-tight">{project.name}</h3>
+          <h3 className="mt-3 font-display text-xl font-bold tracking-tight">{project.name}</h3>
           <p className="mt-3 leading-relaxed text-muted">{project.summary}</p>
 
           <ul className="mt-5 space-y-2 text-sm leading-relaxed text-muted">

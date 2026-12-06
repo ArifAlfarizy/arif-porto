@@ -1,3 +1,4 @@
+import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { Education } from "@/components/education";
 import { Experience } from "@/components/experience";
@@ -14,13 +15,14 @@ export default function Home() {
       <Header name={profile.name} />
       <main>
         <Hero />
+        <About />
         <Experience />
         <Projects />
         <TechStack />
         <Education />
         <Contact />
       </main>
-      <Footer name={profile.name} />
+      <Footer />
     </>
   );
 }

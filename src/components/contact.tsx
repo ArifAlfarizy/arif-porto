@@ -25,10 +25,13 @@ export function Contact() {
               <span className="h-px w-8 bg-border" />
               Contact
             </p>
-            <h2 className="mx-auto mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-5xl">
-              Have a role or project in mind?
+            <h2 className="mx-auto mt-4 max-w-xl font-display text-3xl font-bold tracking-tight text-accent sm:text-4xl">
+              Get In Touch
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-muted">
+            <p className="mx-auto mt-3 max-w-md font-display text-sm font-semibold text-foreground">
+              Have a role or project in mind?
+            </p>
+            <p className="mx-auto mt-3 max-w-md text-muted">
               I&apos;m open to internships, freelance work and collaboration. Email is the fastest
               way to reach me.
             </p>
@@ -36,9 +39,9 @@ export function Contact() {
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href={`mailto:${profile.email}`}
-                className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-display text-xs font-bold tracking-wide text-background uppercase transition-transform hover:-translate-y-0.5"
               >
-                Send an email
+                Contact me
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <CopyEmail email={profile.email} />

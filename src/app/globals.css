@@ -3,23 +3,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
-  --muted: #78716c;
-  --border: #e7e5e4;
+  --background: #ffffff;
+  --foreground: #10201b;
+  --muted: #5b6b66;
+  --border: #e1ebe7;
   --card: #ffffff;
-  --subtle: #f5f5f4;
-  --accent: #ea580c;
+  --subtle: #f1f7f4;
+  /* Greens from the original simple-porto theme, darkened slightly where
+     small white text sits on them so it keeps AA contrast. */
+  --accent: #3b7f6c;
+  --brand: #4a9782;
+  --band: #3b7f6c;
+  --forest: #004030;
 }
 
 .dark {
-  --background: #0c0a09;
-  --foreground: #e7e5e4;
-  --muted: #a8a29e;
-  --border: #292524;
-  --card: #141210;
-  --subtle: #1c1917;
-  --accent: #fb923c;
+  --background: #07130f;
+  --foreground: #e6efec;
+  --muted: #93a8a1;
+  --border: #1b332b;
+  --card: #0b1b16;
+  --subtle: #10241e;
+  --accent: #5fcfb0;
+  --brand: #5fcfb0;
+  --band: #004030;
+  --forest: #03261d;
 }
 
 @theme inline {
@@ -30,11 +38,16 @@
   --color-card: var(--card);
   --color-subtle: var(--subtle);
   --color-accent: var(--accent);
+  --color-brand: var(--brand);
+  --color-band: var(--band);
+  --color-forest: var(--forest);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-martian-mono);
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-flow: flow 1.2s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
 
   @keyframes marquee {
     from {
@@ -42,6 +55,16 @@
     }
     to {
       transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(-8px, -12px);
     }
   }
 
@@ -64,7 +87,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--background);
 }
 
 @utility dot-grid {
@@ -90,7 +113,8 @@ body {
     scroll-behavior: auto;
   }
   .animate-marquee,
-  .animate-flow {
+  .animate-flow,
+  .animate-float {
     animation: none;
   }
 }

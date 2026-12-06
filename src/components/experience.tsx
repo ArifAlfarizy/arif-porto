@@ -25,7 +25,7 @@ export function Experience() {
               <article className="rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/20 sm:p-8">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex items-center gap-4">
-                    <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-foreground font-mono text-lg font-semibold text-background">
+                    <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent font-display text-lg font-bold text-background">
                       {job.company.charAt(0)}
                     </span>
                     <div>
