@@ -8,8 +8,8 @@ import { navItems } from "./nav-items";
 /** The close and the footer are one screen: the ask on top, the directory below. */
 export function Footer() {
   return (
-    <footer id="contact" className="screen relative isolate flex flex-col overflow-hidden border-t border-line">
-      <GradientFlow strength={0.3} />
+    <footer id="contact" className="screen relative isolate flex flex-col overflow-hidden">
+      <GradientFlow strength={0.4} edges="both" />
       <div className="wrap flex flex-1 flex-col justify-between gap-24">
         <div>
           <h2 className="max-w-[16ch] text-[38px] leading-[1.05] font-medium tracking-[-0.035em] sm:text-[56px] lg:text-[72px]">

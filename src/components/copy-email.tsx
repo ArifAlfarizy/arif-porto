@@ -18,7 +18,7 @@ export function CopyEmail({ email }: { email: string }) {
       onClick={() => navigator.clipboard.writeText(email).then(() => setCopied(true))}
       className="btn btn-secondary"
     >
-      {copied ? <Check className="size-4 text-pop" /> : <Copy className="size-4" />}
+      {copied ? <Check className="size-4 text-mint" /> : <Copy className="size-4" />}
       <span aria-live="polite">{copied ? "Email address copied" : "Copy email address"}</span>
     </button>
   );

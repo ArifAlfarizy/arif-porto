@@ -103,8 +103,8 @@ export function Hero() {
               />
               <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-[var(--r-md)] border border-white/10 bg-bg/85 px-4 py-3 backdrop-blur-md">
                 <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-pop opacity-60 [animation-iteration-count:3]" />
-                  <span className="relative inline-flex size-2 rounded-full bg-pop" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-60 [animation-iteration-count:3]" />
+                  <span className="relative inline-flex size-2 rounded-full bg-mint" />
                 </span>
                 <span className="text-sm font-medium">{profile.now}</span>
               </div>
