@@ -2,7 +2,7 @@
 
 /*
  * One system for the whole page.
- * Ground: midnight. Accent: electric blue (buttons, links, focus).
+ * Ground: midnight. Accent: rose red (buttons, links, focus).
  * Cantaloupe is a small status mark only (dots, diagram pulses).
  */
 :root {
@@ -12,8 +12,8 @@
   --muted: #98a0b3;
   --line: rgb(232 235 242 / 0.1);
   --line-strong: rgb(232 235 242 / 0.22);
-  --accent: #5c8dff;
-  --accent-hover: #7aa2ff;
+  --accent: #ff4d6d;
+  --accent-hover: #ff6b85;
   --pop: #ffa36c;
 
   --nav: 56px;
@@ -217,6 +217,35 @@ section[id] {
   &:hover .zoom {
     transform: scale(1.025);
   }
+}
+
+/*
+ * Animated gradient around the hero portrait: a conic gradient whose start
+ * angle turns slowly (rose red, cantaloupe and midnight).
+ */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@utility gradient-spin {
+  background: conic-gradient(
+    from var(--angle),
+    var(--accent),
+    var(--pop) 25%,
+    var(--bg) 45%,
+    var(--bg) 55%,
+    var(--pop) 75%,
+    var(--accent)
+  );
+  animation: spin-angle 10s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

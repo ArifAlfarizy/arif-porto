@@ -40,7 +40,7 @@ export const profile = {
   lead: "I'm M. Arif Alfarizy, a programmer who mostly lives in the backend. Informatics student at UPN Veteran Jakarta and full-stack intern at qbit since August 2026.",
   about:
     "I can handle both front-end and back-end, but most of my commits go to the backend: REST APIs, auth, caching, rate limiting and databases that don't fall over. When someone asks for buttons, I bring out Next.js and Tailwind CSS.",
-  now: "Shipping NestJS services at qbit",
+  now: "Software Developer Intern at qbit",
   email: "arifalfrzy@gmail.com",
   github: "https://github.com/ArifAlfarizy",
   linkedin: "https://www.linkedin.com/in/arifalfrzy/",

@@ -18,7 +18,7 @@ export default function OpengraphImage() {
           padding: 80,
           color: "#e8ebf2",
           backgroundColor: "#07090f",
-          backgroundImage: "radial-gradient(circle at 85% 20%, rgba(92,141,255,0.18), transparent 55%)",
+          backgroundImage: "radial-gradient(circle at 85% 20%, rgba(255,77,109,0.18), transparent 55%)",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 28, color: "#98a0b3" }}>

@@ -23,10 +23,10 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative flex min-h-svh flex-col pt-[calc(var(--nav)+40px)] pb-6 lg:h-svh lg:pt-[calc(var(--nav)+48px)] lg:pb-16"
     >
-      {/* Lit ground: one soft electric-blue light behind the portrait. */}
+      {/* Lit ground: one soft rose light behind the portrait. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_78%_35%,rgb(92_141_255/0.14),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_78%_35%,rgb(255_77_109/0.12),transparent_70%)]"
       />
 
       <div className="wrap flex flex-1 flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start lg:gap-6">
@@ -38,10 +38,16 @@ export function Hero() {
           >
             {profile.headline}
           </motion.h1>
-          <motion.p {...enter(0.1)} className="measure mt-6 text-lg leading-relaxed text-fg/80 lg:text-xl">
+          <motion.p
+            {...enter(0.1)}
+            className="measure mt-6 text-lg leading-relaxed text-fg/80 lg:text-xl"
+          >
             {profile.lead}
           </motion.p>
-          <motion.div {...enter(0.2)} className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <motion.div
+            {...enter(0.2)}
+            className="mt-8 flex flex-col gap-3 sm:flex-row"
+          >
             <a href={`mailto:${profile.email}`} className="btn btn-primary">
               Email me
               <ArrowUpRight className="size-4" />
@@ -63,10 +69,20 @@ export function Hero() {
             <div>
               <dt className="label">Elsewhere</dt>
               <dd className="mt-1 flex gap-5">
-                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link inline-flex items-center gap-2"
+                >
                   <SiGithub className="size-4" /> GitHub
                 </a>
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-2">
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link inline-flex items-center gap-2"
+                >
                   <FaLinkedinIn className="size-4" /> LinkedIn
                 </a>
               </dd>
@@ -76,23 +92,32 @@ export function Hero() {
 
         <motion.div
           {...enter(0.15)}
-          className="relative min-h-[260px] flex-1 overflow-hidden rounded-[var(--r-lg)] border border-line bg-surface lg:col-span-6 lg:col-start-7 lg:aspect-square lg:min-h-0 lg:flex-none"
+          className="relative min-h-[260px] flex-1 lg:col-span-6 lg:col-start-7 lg:aspect-square lg:min-h-0 lg:flex-none"
         >
-          <Image
-            src={portrait}
-            alt={`Portrait of ${profile.name}`}
-            placeholder="blur"
-            priority
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover object-[50%_20%]"
+          {/* Animated gradient: a soft glow behind the frame and a 2px ring around it. */}
+          <div
+            aria-hidden
+            className="gradient-spin absolute -inset-3 rounded-[28px] opacity-45 blur-2xl"
           />
-          <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-[var(--r-md)] border border-line bg-bg px-4 py-3">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-pop opacity-60 [animation-iteration-count:3]" />
-              <span className="relative inline-flex size-2 rounded-full bg-pop" />
-            </span>
-            <span className="text-sm font-medium">{profile.now}</span>
+          <div className="gradient-spin absolute inset-0 rounded-[var(--r-lg)] p-[2px]">
+            <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--r-lg)-2px)] bg-surface">
+              <Image
+                src={portrait}
+                alt={`Portrait of ${profile.name}`}
+                placeholder="blur"
+                priority
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover object-[50%_20%]"
+              />
+              <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-[var(--r-md)] border border-line bg-bg px-4 py-3">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-pop opacity-60 [animation-iteration-count:3]" />
+                  <span className="relative inline-flex size-2 rounded-full bg-pop" />
+                </span>
+                <span className="text-sm font-medium">{profile.now}</span>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
