@@ -60,9 +60,9 @@ export function ArchitectureDiagram() {
             <path d={d} strokeDasharray="4 8" className="animate-flow stroke-accent/70" />
           </g>
         ))}
-        <path d={internalPath} strokeDasharray="2 4" className="stroke-muted/60" />
+        <path d={internalPath} strokeDasharray="2 4" className="stroke-mint/80" />
       </g>
-      <text x="360" y="324" textAnchor="middle" className="fill-muted text-[12px]">
+      <text x="360" y="324" textAnchor="middle" className="fill-mint text-[12px]">
         internal call
       </text>
 
@@ -109,7 +109,7 @@ export function ArchitectureDiagram() {
             d={`M${cx - 56} 340 V380 A56 8 0 0 0 ${cx + 56} 380 V340`}
             className="fill-subtle stroke-border"
           />
-          <ellipse cx={cx} cy="340" rx="56" ry="8" className="fill-card stroke-border" />
+          <ellipse cx={cx} cy="340" rx="56" ry="8" className="fill-card stroke-mint/60" />
           <text x={cx} y="368" textAnchor="middle" className="fill-muted text-[12px]">
             {label}
           </text>

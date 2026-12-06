@@ -3,6 +3,7 @@ import jobRadarShot from "@/assets/projects/job-radar.png";
 import maryShot from "@/assets/projects/mary.png";
 import basketball from "@/assets/theme/basketball.png";
 import catTyping from "@/assets/theme/cat-typing.gif";
+import type { Tone } from "@/components/tones";
 
 export type Link = { label: string; href: string };
 
@@ -29,6 +30,8 @@ export type Project = {
   stack: string[];
   links: Link[];
   visual: ProjectVisual;
+  /** The project's colour on the page. */
+  tone: Tone;
 };
 
 export const profile = {
@@ -97,6 +100,7 @@ export const projects: Project[] = [
       "PostgreSQL migrations with GORM; unit tests with mocked dependencies.",
     ],
     stack: ["Go", "Gin", "GORM", "PostgreSQL", "Redis", "JWT", "Docker"],
+    tone: "rose",
     links: [{ label: "Live demo", href: "https://jobsradars.vercel.app" }],
     visual: {
       kind: "image",
@@ -116,6 +120,7 @@ export const projects: Project[] = [
       "Supabase integration and rate limiting (10 req/min) for backend reliability.",
     ],
     stack: ["Python", "FastAPI", "Supabase", "ResNet"],
+    tone: "mint",
     links: [{ label: "Live demo", href: "https://maryforensic.vercel.app" }],
     visual: {
       kind: "image",
@@ -135,6 +140,7 @@ export const projects: Project[] = [
       "Internal service-to-service calls for slot availability and user lookups.",
     ],
     stack: ["Node.js", "Express.js", "MySQL", "JWT", "Google OAuth"],
+    tone: "pop",
     links: [
       { label: "Source", href: "https://github.com/ArifAlfarizy/sport-booking-system" },
     ],
@@ -151,6 +157,7 @@ export const projects: Project[] = [
       "Prisma schema and migrations for users and posts using the pg adapter.",
     ],
     stack: ["TypeScript", "Express.js", "Prisma", "PostgreSQL", "Next.js", "Tailwind CSS"],
+    tone: "mint",
     links: [{ label: "Source", href: "https://github.com/ArifAlfarizy/Todo" }],
     visual: { kind: "routes" },
   },

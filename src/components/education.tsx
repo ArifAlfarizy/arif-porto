@@ -14,7 +14,7 @@ export function Education() {
               {education.school} · {education.minor}
             </p>
             <p className="mt-8 flex items-baseline gap-2">
-              <span className="text-[38px] leading-none font-medium tracking-tight">{education.gpa}</span>
+              <span className="text-[38px] leading-none font-medium tracking-tight text-mint">{education.gpa}</span>
               <span className="text-muted">GPA out of 4.00</span>
             </p>
             <h4 className="label mt-10">Courses that shaped how I build</h4>
@@ -28,13 +28,14 @@ export function Education() {
           </div>
 
           <div className="lg:col-span-6 lg:col-start-7">
-            <div className="card p-6 sm:p-10">
+            <div className="card relative overflow-hidden p-6 sm:p-10">
+              <span aria-hidden className="bar-brand absolute inset-x-0 top-0 h-0.5" />
               <h3 className="text-[20px] font-medium">Certifications</h3>
               <ul className="mt-4">
                 {certifications.map((cert) => (
                   <li key={cert.name} className="border-b border-line py-4 last:border-b-0">
                     <p className="leading-snug">{cert.name}</p>
-                    <p className="label mt-1">
+                    <p className="mt-1 text-[13px] font-medium text-pop">
                       {cert.issuer}, {cert.date}
                     </p>
                   </li>

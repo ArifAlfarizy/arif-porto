@@ -12,6 +12,7 @@ export function Footer() {
       <GradientFlow strength={0.35} className="top-[38%] left-1/2" />
       <div className="wrap flex flex-1 flex-col justify-between gap-24">
         <div>
+          <span aria-hidden className="bar-brand mb-6 block h-1 w-12 rounded-full" />
           <h2 className="max-w-[16ch] text-[38px] leading-[1.05] font-medium tracking-[-0.035em] sm:text-[56px] lg:text-[72px]">
             Email me about a role or a project.
           </h2>
@@ -37,7 +38,7 @@ export function Footer() {
               </p>
             </div>
             <div className="lg:col-span-3 lg:col-start-7">
-              <h3 className="label">On this page</h3>
+              <h3 className="text-[13px] font-medium text-pop">On this page</h3>
               <ul className="mt-3 space-y-2">
                 {navItems.map((item) => (
                   <li key={item.id}>
@@ -49,7 +50,7 @@ export function Footer() {
               </ul>
             </div>
             <div className="lg:col-span-3">
-              <h3 className="label">Elsewhere</h3>
+              <h3 className="text-[13px] font-medium text-mint">Elsewhere</h3>
               <ul className="mt-3 space-y-2">
                 <li>
                   <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link">

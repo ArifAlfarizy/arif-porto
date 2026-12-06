@@ -7,6 +7,7 @@ import { BrowserFrame } from "./browser-frame";
 import { RouteList } from "./route-list";
 import { SectionHeading } from "./section-heading";
 import { TagList } from "./tag-list";
+import { tones } from "./tones";
 
 function ProjectVisual({ project }: { project: Project }) {
   const { visual } = project;
@@ -47,10 +48,27 @@ function ProjectVisual({ project }: { project: Project }) {
 }
 
 function ProjectRow({ project }: { project: Project }) {
+  const tone = tones[project.tone];
+  const live = project.visual.kind === "image";
+
   return (
     <article className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
       <div className="lg:col-span-5">
-        <p className="label">{project.tagline}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className={`flex items-center gap-2 text-[13px] font-medium ${tone.text}`}>
+            <span aria-hidden className={`size-1.5 rounded-full ${tone.bg}`} />
+            {project.tagline}
+          </p>
+          {live && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-mint/30 bg-mint/10 px-2.5 py-0.5 text-[13px] font-medium text-mint">
+              <span className="relative flex size-1.5">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-mint opacity-60 [animation-iteration-count:3]" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-mint" />
+              </span>
+              Live
+            </span>
+          )}
+        </div>
         <h3 className="mt-2 text-[24px] leading-tight font-medium tracking-tight lg:text-[28px]">
           {project.name}
         </h3>
@@ -58,7 +76,7 @@ function ProjectRow({ project }: { project: Project }) {
         <ul className="mt-6 space-y-3">
           {project.points.map((point) => (
             <li key={point} className="flex gap-4 leading-relaxed text-fg/80">
-              <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-accent" />
+              <span aria-hidden className={`mt-[0.75em] h-px w-3 shrink-0 ${tone.bg}`} />
               {point}
             </li>
           ))}
@@ -86,7 +104,13 @@ function ProjectRow({ project }: { project: Project }) {
         </div>
       </div>
 
-      <div className="lg:col-span-6 lg:col-start-7">
+      <div className="relative isolate lg:col-span-6 lg:col-start-7">
+        {/* The project's colour as a soft light behind its visual. */}
+        <div
+          aria-hidden
+          className="absolute -inset-x-4 -inset-y-10 -z-10 blur-2xl lg:-inset-10"
+          style={{ background: `radial-gradient(closest-side, ${tone.glow}, transparent)` }}
+        />
         <ProjectVisual project={project} />
       </div>
     </article>
@@ -108,7 +132,7 @@ function ProjectSection({
   items: Project[];
 }) {
   return (
-    <section id={id} aria-label={label}>
+    <section id={id} aria-label={label} className="overflow-x-clip">
       {items.map((project, i) => (
         <div key={project.name} className="screen">
           <div className="wrap">

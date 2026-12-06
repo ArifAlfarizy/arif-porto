@@ -132,6 +132,11 @@ section[id] {
   color: var(--muted);
 }
 
+/* The brand bar: a short rose, cantaloupe and mint stroke above headings. */
+@utility bar-brand {
+  background-image: linear-gradient(90deg, var(--accent), var(--pop) 55%, var(--mint));
+}
+
 /* One card recipe. */
 @utility card {
   border: 1px solid var(--line);
