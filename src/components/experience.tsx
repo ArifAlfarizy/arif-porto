@@ -6,7 +6,8 @@ import { TagList } from "./tag-list";
 export function Experience() {
   return (
     <section id="experience" className="mx-auto max-w-5xl px-6 py-24">
-      <SectionHeading index="01" label="Experience" title="Where I've been working" />
+      <SectionHeading index="01" label="Experience" title="Where I get paid to code"
+        description="Real users, real code reviews, real deadlines." />
 
       <ol className="relative space-y-8 border-l border-border pl-8 sm:pl-10">
         {experience.map((job) => (

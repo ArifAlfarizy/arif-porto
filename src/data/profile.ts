@@ -1,6 +1,8 @@
 import type { StaticImageData } from "next/image";
 import jobRadarShot from "@/assets/projects/job-radar.png";
 import maryShot from "@/assets/projects/mary.png";
+import basketball from "@/assets/theme/basketball.png";
+import catTyping from "@/assets/theme/cat-typing.gif";
 
 export type Link = { label: string; href: string };
 
@@ -31,16 +33,44 @@ export type Project = {
 
 export const profile = {
   name: "M. Arif Alfarizy",
-  shortName: "Arif",
+  shortName: "Alfarizy",
   role: "Full-Stack Developer",
-  headline: "I build backends that stay fast, secure and easy to work with.",
+  tagline: "A programmer who mostly lives in the backend.",
+  headline:
+    "I build APIs that are fast, secure and pleasantly boring — the kind that never wake anyone up at 3 a.m.",
   about:
-    "Informatics student at UPN Veteran Jakarta and full-stack developer intern at qbit. Most of my work is on the backend — REST APIs, authentication, caching, rate limiting and data modelling with Go, Node.js and PostgreSQL. When a project needs a frontend, I build it with Next.js and Tailwind CSS.",
+    "I'm an Informatics student at UPN Veteran Jakarta and currently a full-stack developer intern at qbit. I can handle both front-end and back-end, but my heart (and most of my commits) belongs to the backend: REST APIs, auth, caching, rate limiting and databases that don't fall over. When someone asks for buttons, I bring out Next.js and Tailwind CSS.",
   currently: "Full-Stack Developer Intern at qbit",
   email: "arifalfrzy@gmail.com",
   github: "https://github.com/ArifAlfarizy",
   linkedin: "https://www.linkedin.com/in/arifalfrzy/",
 };
+
+export type Hobby = {
+  title: string;
+  text: string;
+  caption: string;
+  image: StaticImageData;
+  alt: string;
+};
+
+// The "off the clock" section — tone borrowed from the original simple-porto site.
+export const hobbies: Hobby[] = [
+  {
+    title: "Web Development",
+    text: "I started coding in college because I wanted to know how web apps actually work behind the screen. Turns out the answer is \"a lot of APIs\", so I stayed there. These days I build full-stack apps, with a soft spot for the server side.",
+    caption: "Code reviewer on duty",
+    image: catTyping,
+    alt: "A cat sitting at a laptop as if it's typing",
+  },
+  {
+    title: "Playing Basketball",
+    text: "When I'm not debugging, I'm on the court. I'm basically so good at basketball that if Kyrie Irving saw me play, he'd probably take notes. Haha, just kidding. But that trophy is real.",
+    caption: "Juara 3. Still counts.",
+    image: basketball,
+    alt: "Arif sitting with a third-place basketball trophy",
+  },
+];
 
 export const experience: Experience[] = [
   {

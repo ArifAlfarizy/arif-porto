@@ -32,8 +32,8 @@ export function TechStack() {
         <SectionHeading
           index="03"
           label="Tech stack"
-          title="Tools I work with"
-          description="Go and TypeScript on the backend, PostgreSQL and Redis for data, Next.js when there's a UI to build."
+          title="My toolbox"
+          description="Go and TypeScript for the serious stuff, PostgreSQL and Redis to remember things, and Next.js when someone asks for buttons."
         />
       </div>
 

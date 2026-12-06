@@ -116,8 +116,8 @@ export function Projects() {
       <SectionHeading
         index="02"
         label="Projects"
-        title="Selected work"
-        description="Things I've built, mostly backend systems: APIs, auth, caching and the plumbing between services."
+        title="Stuff I've built"
+        description="Mostly backends — the part of the app nobody notices until it breaks. Mine try very hard not to."
       />
       <div className="space-y-8">
         {projects.map((project, index) => (

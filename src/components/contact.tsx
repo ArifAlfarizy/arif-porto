@@ -21,7 +21,7 @@ export function Contact() {
 
           <div className="relative">
             <p className="flex items-center justify-center gap-3 font-mono text-xs text-muted">
-              <span className="text-accent">05</span>
+              <span className="text-accent">06</span>
               <span className="h-px w-8 bg-border" />
               Contact
             </p>
@@ -29,11 +29,11 @@ export function Contact() {
               Get In Touch
             </h2>
             <p className="mx-auto mt-3 max-w-md font-display text-sm font-semibold text-foreground">
-              Have a role or project in mind?
+              Got a role, a project, or a 1-on-1 challenge?
             </p>
             <p className="mx-auto mt-3 max-w-md text-muted">
-              I&apos;m open to internships, freelance work and collaboration. Email is the fastest
-              way to reach me.
+              I&apos;m open to internships, freelance work and collaboration. Wanna see me shoot a
+              ball like Curry? Let&apos;s talk on email first — we can discuss APIs after we hoop.
             </p>
 
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

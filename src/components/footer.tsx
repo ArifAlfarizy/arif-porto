@@ -30,7 +30,7 @@ export function Footer() {
         </ul>
         <div className="flex w-full flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 text-xs text-white/70 sm:flex-row">
           <p className="font-display">© {profile.name}</p>
-          <p>Built with Next.js, Tailwind CSS &amp; Motion</p>
+          <p>Built with Next.js, Tailwind CSS &amp; a lot of jump shots</p>
           <a
             href="#"
             className="group inline-flex items-center gap-1.5 transition-colors hover:text-white"

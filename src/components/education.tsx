@@ -6,7 +6,12 @@ import { SectionHeading } from "./section-heading";
 export function Education() {
   return (
     <section id="education" className="mx-auto max-w-5xl px-6 py-24">
-      <SectionHeading index="04" label="Education" title="Education & certifications" />
+      <SectionHeading
+        index="04"
+        label="Education"
+        title="School & certificates"
+        description="Yes, I also study. Pretty seriously, actually."
+      />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
         <Reveal className="lg:col-span-3">

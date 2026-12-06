@@ -2,11 +2,8 @@
 
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
-import Image from "next/image";
 import { FaLinkedinIn } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
-import cloud from "@/assets/theme/cloud.png";
-import sunset from "@/assets/theme/sunset.png";
 import { profile } from "@/data/profile";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -34,7 +31,7 @@ const response: [string, JsonValue][] = [
   ["focus", ["backend", "rest-apis", "databases"]],
   ["stack", ["go", "typescript", "postgresql", "redis"]],
   ["currently", "intern @ qbit"],
-  ["studying", "informatics @ upnvj"],
+  ["off_duty", "playing basketball"],
 ];
 
 function JsonLine({ k, v, last }: { k: string; v: JsonValue; last: boolean }) {
@@ -108,7 +105,7 @@ function ApiCard() {
 
 export function Hero() {
   return (
-    <section className="relative overflow-x-clip bg-band text-white">
+    <section className="relative overflow-hidden bg-band text-white">
       <div
         aria-hidden
         className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black,transparent)] opacity-60"
@@ -116,27 +113,7 @@ export function Hero() {
         <div className="dot-grid absolute inset-0 [--foreground:#ffffff]" />
       </div>
 
-      {/* Sunset and cloud from the original simple-porto hero. */}
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0, y: 60 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1.4, delay: 0.2, ease }}
-        className="pointer-events-none absolute -bottom-12 left-2 z-0 w-28 sm:-bottom-16 sm:left-8 sm:w-44 lg:w-52"
-      >
-        <Image src={sunset} alt="" priority sizes="208px" />
-      </motion.div>
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0, x: 80 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 1.4, delay: 0.1, ease }}
-        className="pointer-events-none absolute -right-10 -bottom-14 z-0 w-52 sm:-right-6 sm:-bottom-20 sm:w-80 lg:w-[26rem]"
-      >
-        <Image src={cloud} alt="" priority sizes="416px" className="animate-float" />
-      </motion.div>
-
-      <div className="relative z-10 mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 px-6 pt-32 pb-40 sm:pt-40 sm:pb-48 lg:grid-cols-[1.1fr_1fr]">
+      <div className="relative z-10 mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 px-6 pt-32 pb-24 sm:pt-40 sm:pb-28 lg:grid-cols-[1.1fr_1fr]">
         <motion.div variants={container} initial="hidden" animate="show">
           <motion.p
             variants={item}
@@ -151,15 +128,15 @@ export function Hero() {
 
           <motion.h1
             variants={item}
-            className="mt-6 font-display text-3xl font-bold tracking-tight sm:text-5xl"
+            className="mt-6 font-display text-3xl leading-[1.2] font-bold tracking-tight sm:text-5xl"
           >
             Hi, I&apos;m {profile.shortName}.
           </motion.h1>
           <motion.p
             variants={item}
-            className="mt-3 font-display text-lg font-semibold text-white/85 sm:text-2xl"
+            className="mt-3 max-w-md font-display text-base font-semibold text-white/85 sm:text-xl"
           >
-            {profile.role}.
+            {profile.tagline}
           </motion.p>
 
           <motion.p variants={item} className="mt-6 max-w-md text-lg leading-relaxed text-white">
