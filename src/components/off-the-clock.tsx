@@ -5,55 +5,55 @@ import { SectionHeading } from "./section-heading";
 
 export function OffTheClock() {
   return (
-    <section id="hobbies" className="mx-auto max-w-5xl px-6 py-24">
+    <section id="hobbies" className="mx-auto max-w-6xl px-6 py-24">
       <SectionHeading
         index="05"
         label="Off the clock"
         title="When I'm not coding"
+        highlight="not coding"
         description="Spoiler: I'm usually still coding. Otherwise, you'll find me on a basketball court."
       />
 
-      <div className="space-y-16 sm:space-y-20">
-        {hobbies.map((hobby, i) => {
-          const flipped = i % 2 === 1;
-          return (
-            <Reveal key={hobby.title}>
-              <article
-                className={`grid grid-cols-1 items-center gap-10 sm:gap-14 ${
-                  flipped ? "sm:grid-cols-[1fr_16rem]" : "sm:grid-cols-[16rem_1fr]"
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {hobbies.map((hobby, i) => (
+          <Reveal key={hobby.title} delay={i * 0.1}>
+            <article className="gradient-border group relative h-full overflow-hidden rounded-3xl bg-card p-6 sm:p-8">
+              <div
+                aria-hidden
+                className={`absolute -top-20 -right-20 size-60 rounded-full blur-3xl ${
+                  i % 2 ? "bg-pop/15" : "bg-electric/15"
                 }`}
-              >
-                {/* Polaroid-style photo; tilts the other way on every row. */}
+              />
+              <div className="relative flex flex-col gap-8 sm:flex-row sm:items-center">
+                {/* Polaroid-style photo that straightens on hover. */}
                 <figure
-                  className={`group mx-auto w-60 rounded-sm bg-white p-3 pb-4 shadow-xl ring-1 shadow-black/10 ring-black/5 transition-transform duration-500 hover:scale-[1.03] hover:rotate-0 sm:w-64 dark:shadow-black/50 ${
-                    flipped ? "rotate-2 sm:order-2" : "-rotate-2"
+                  className={`mx-auto w-48 shrink-0 rounded-sm bg-white p-2.5 pb-3 shadow-2xl shadow-black/60 transition-transform duration-500 group-hover:scale-[1.03] group-hover:rotate-0 ${
+                    i % 2 ? "rotate-3" : "-rotate-3"
                   }`}
                 >
-                  <div className="aspect-square overflow-hidden bg-stone-100">
+                  <div className="aspect-square overflow-hidden bg-stone-200">
                     <Image
                       src={hobby.image}
                       alt={hobby.alt}
-                      sizes="256px"
+                      sizes="192px"
                       loading="lazy"
                       unoptimized={hobby.image.src.endsWith(".gif")}
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <figcaption className="mt-3 text-center font-display text-xs text-stone-600">
+                  <figcaption className="mt-2.5 text-center font-mono text-[0.7rem] text-stone-600">
                     {hobby.caption}
                   </figcaption>
                 </figure>
 
-                <div className={flipped ? "sm:order-1 sm:text-right" : undefined}>
-                  <h3 className="font-display text-xl font-bold text-accent">{hobby.title}</h3>
-                  <p className="mt-4 max-w-xl leading-relaxed text-muted sm:inline-block">
-                    {hobby.text}
-                  </p>
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-tight">{hobby.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">{hobby.text}</p>
                 </div>
-              </article>
-            </Reveal>
-          );
-        })}
+              </div>
+            </article>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

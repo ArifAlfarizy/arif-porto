@@ -7,31 +7,33 @@ import { Reveal } from "./reveal";
 
 export function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-5xl px-6 py-24">
+    <section id="contact" className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center sm:px-12 sm:py-20">
+        <div className="gradient-border relative overflow-hidden rounded-[2rem] bg-card px-6 py-20 text-center sm:px-12 sm:py-28">
+          <div aria-hidden className="grid-lines absolute inset-0 mask-[radial-gradient(ellipse_at_center,black_10%,transparent_70%)]" />
           <div
             aria-hidden
-            className="dot-grid absolute inset-0 mask-[radial-gradient(ellipse_at_center,black_10%,transparent_70%)]"
+            className="animate-aurora absolute -top-32 -left-20 size-96 rounded-full bg-electric/25 blur-[110px]"
           />
           <div
             aria-hidden
-            className="absolute -bottom-24 left-1/2 h-64 w-[32rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"
+            className="animate-aurora absolute -right-20 -bottom-32 size-96 rounded-full bg-pop/25 blur-[110px] [animation-delay:-9s]"
           />
 
           <div className="relative">
-            <p className="flex items-center justify-center gap-3 font-mono text-xs text-muted">
-              <span className="text-accent">06</span>
-              <span className="h-px w-8 bg-border" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-muted">
+              <span className="bg-gradient-brand size-1.5 rounded-full" />
+              <span className="text-foreground">06</span>
+              <span className="text-white/20">/</span>
               Contact
             </p>
-            <h2 className="mx-auto mt-4 max-w-xl font-display text-3xl font-bold tracking-tight text-accent sm:text-4xl">
-              Get In Touch
+            <h2 className="mx-auto mt-6 max-w-3xl text-5xl font-semibold tracking-tight sm:text-7xl">
+              Get in <span className="text-gradient">touch</span>
             </h2>
-            <p className="mx-auto mt-3 max-w-md font-display text-sm font-semibold text-foreground">
+            <p className="mx-auto mt-6 max-w-lg text-lg font-medium text-foreground/90">
               Got a role, a project, or a 1-on-1 challenge?
             </p>
-            <p className="mx-auto mt-3 max-w-md text-muted">
+            <p className="mx-auto mt-3 max-w-lg leading-relaxed text-muted">
               I&apos;m open to internships, freelance work and collaboration. Wanna see me shoot a
               ball like Curry? Let&apos;s talk on email first — we can discuss APIs after we hoop.
             </p>
@@ -39,7 +41,7 @@ export function Contact() {
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href={`mailto:${profile.email}`}
-                className="group inline-flex items-center gap-2 rounded-full bg-pop px-6 py-3 font-display text-xs font-bold tracking-wide text-ink uppercase transition-transform hover:-translate-y-0.5"
+                className="bg-gradient-brand group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-ink shadow-lg shadow-electric/25 transition-transform hover:-translate-y-0.5"
               >
                 Contact me
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -52,7 +54,7 @@ export function Contact() {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted transition-colors hover:bg-subtle hover:text-foreground"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted transition-colors hover:bg-white/5 hover:text-foreground"
               >
                 <SiGithub className="size-4" /> GitHub
               </a>
@@ -60,7 +62,7 @@ export function Contact() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted transition-colors hover:bg-subtle hover:text-foreground"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted transition-colors hover:bg-white/5 hover:text-foreground"
               >
                 <FaLinkedinIn className="size-4" /> LinkedIn
               </a>

@@ -1,12 +1,8 @@
 "use client";
 
 import { MotionConfig } from "motion/react";
-import { ThemeProvider } from "next-themes";
 
+/** Respects the visitor's "reduce motion" setting for every Motion animation. */
 export function Providers({ children }: { children: React.ReactNode }) {
-  return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
-    </ThemeProvider>
-  );
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
 }

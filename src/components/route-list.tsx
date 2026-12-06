@@ -24,7 +24,7 @@ const routes: { method: string; path: string; auth?: boolean }[] = [
 
 export function RouteList() {
   return (
-    <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-950 font-mono text-xs text-stone-300 shadow-xl shadow-black/10 dark:shadow-black/40">
+    <div className="overflow-hidden rounded-xl border border-stone-800 bg-stone-950 font-mono text-xs text-stone-300 shadow-2xl shadow-black/50">
       <div className="flex items-center gap-3 border-b border-stone-800 px-4 py-2.5">
         <div className="flex gap-1.5" aria-hidden>
           <span className="size-2.5 rounded-full bg-stone-700" />

@@ -16,14 +16,10 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={() => navigator.clipboard.writeText(email).then(() => setCopied(true))}
-      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 font-mono text-sm transition-colors hover:border-foreground/30"
+      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3.5 font-mono text-sm backdrop-blur transition-colors hover:bg-white/10"
     >
       {email}
-      {copied ? (
-        <Check className="size-4 text-accent" />
-      ) : (
-        <Copy className="size-4 text-muted" />
-      )}
+      {copied ? <Check className="size-4 text-pop" /> : <Copy className="size-4 text-muted" />}
       <span className="sr-only" aria-live="polite">
         {copied ? "Email copied" : ""}
       </span>
